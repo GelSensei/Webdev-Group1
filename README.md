@@ -7,6 +7,13 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
+# Webdev-Group1
+Blog management webpage by Group 1
+
+create a scheme named "blog_database" in your Mysql
+then change the DB_PASSWORD in env to your Mysql password
+
+
 
 ## About Laravel
 
@@ -58,6 +65,4 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 =======
-# Webdev-Group1
-Blog management webpage by Group 1
->>>>>>> origin/main
+
