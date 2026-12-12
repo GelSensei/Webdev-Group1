@@ -1,13 +1,20 @@
 @extends('common.main')
 @section('content')
-<div style="text-align: left;">
-    <h1><strong>Users</strong></h1>
-</div>
-
-<hr>
-
 <form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation" novalidate>
     @csrf
+
+  <div class="d-flex justify-content-between align-items-center">
+      <h1 class="mb-0"><strong>Users</strong></h1>
+      <a href="{{ route('user.add') }}" class="btn btn-primary" style="color: white">Add user</a>
+  </div>
+
+    @if (session('success'))
+      <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ session('success') }}
+      </div>
+    @endif
+
+  <hr>
 
   <div class="row g-2";>
       <div class="col-md-5">

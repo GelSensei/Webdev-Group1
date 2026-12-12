@@ -8,7 +8,7 @@
 </head>
 <body>
     @include('common.header')
-    <div class="my-3" style="padding: 2%;">
+    <div class="my-3" style="padding: 2% 5% 5%;">
     @yield('content')
     </div>
 </body>

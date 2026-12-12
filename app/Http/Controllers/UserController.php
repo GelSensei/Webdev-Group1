@@ -11,9 +11,11 @@ class UserController extends Controller
     function addUser(Request $request) {
         DB::table('users')->insert([
             'fullname' => $request->input('fullname'),
-            'email' => $request->input('email')
+            'email' => $request->input('email'),
+            'status' => 1
         ]);
-        return redirect()->route('user.list');
+        return redirect()->route('user.list')
+            ->with('success', 'User saved.');
     }
 
     function getUser() {
@@ -23,5 +25,11 @@ class UserController extends Controller
         ->groupBy('users.id')
         ->get();
         return view('page.users', compact('users'));
+    }
+
+    function showUserPage() {
+        $statuses = DB::table('statuses')
+        ->where('name', '!=', 'deleted')->get();
+        return view('page.adduser', compact('statuses'));
     }
 }
