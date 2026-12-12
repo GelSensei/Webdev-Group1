@@ -1,6 +1,6 @@
 @extends('common.main')
 @section('content')
-<form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation" novalidate>
+<form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation">
     @csrf
 
   <div class="d-flex justify-content-between align-items-center">
@@ -16,7 +16,7 @@
 
   <hr>
 
-  <div class="row g-2";>
+  <div class="row g-2">
       <div class="col-md-5">
           <input type="text" class="form-control" placeholder="Name" name="fullname" aria-label="First name">
       </div>

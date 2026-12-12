@@ -6,11 +6,10 @@
 
 <hr>
 
-<form action="{{ route('blog.add') }}" method="POST" class="row g-3 needs-validation" novalidate>
+<form action="{{ route('blog.add') }}" method="POST" class="row g-3 needs-validation">
   @csrf
 
   <select class="form-select" aria-label="Default select example" name="author_id">
-    <option selected>Choose an Author</option>
     <option value="" selected disabled>Choose an Author</option>
     @foreach($users as $user)
     <option value="{{$user->id}}">{{$user->fullname}}</option>

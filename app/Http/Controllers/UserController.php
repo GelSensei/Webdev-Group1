@@ -12,7 +12,7 @@ class UserController extends Controller
         DB::table('users')->insert([
             'fullname' => $request->input('fullname'),
             'email' => $request->input('email'),
-            'status' => 1
+            'status' => $request->input('status')
         ]);
         return redirect()->route('user.list')
             ->with('success', 'User saved.');
