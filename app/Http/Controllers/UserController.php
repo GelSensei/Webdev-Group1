@@ -9,6 +9,13 @@ class UserController extends Controller
 {
 
     function addUser(Request $request) {
+
+        $request->validate([
+            'fullname' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'status' => 'required|exists:statuses,id'
+        ]);
+
         DB::table('users')->insert([
             'fullname' => $request->input('fullname'),
             'email' => $request->input('email'),
@@ -21,8 +28,11 @@ class UserController extends Controller
     function getUser() {
         $users = DB::table('users')
         ->leftJoin('blogs', 'users.id', '=', 'blogs.author_id')
-        ->select('users.*', DB::raw('COUNT(blogs.id) as blog_count'))
-        ->groupBy('users.id')
+        ->leftJoin('statuses', 'users.status', '=', 'statuses.id')
+        ->select('users.*',
+            'statuses.display_name as status_name', 
+            DB::raw('COUNT(blogs.id) as blog_count'))
+        ->groupBy('users.id', 'statuses.display_name')
         ->get();
         return view('page.users', compact('users'));
     }

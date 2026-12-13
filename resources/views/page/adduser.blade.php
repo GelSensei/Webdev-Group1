@@ -13,13 +13,20 @@
 
         <div class="col-md-7" style="margin-top: 3.5%;">
             <label for="titleInput" class="form-label">Name</label>
-            <input class="form-control" id="titleInput" placeholder="Enter your name here" required name="fullname">
+            <input class="form-control" id="titleInput" placeholder="Enter your name here" name="fullname">
+            @error('fullname')
+                <div class="text-danger small">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="col-md-7">
             <label for="titleInput" class="form-label">Email</label>
-            <input class="form-control" id="titleInput" placeholder="Enter your email here" required name="email">
+            <input class="form-control" id="titleInput" placeholder="Enter your email here" name="email">
+            @error('email')
+                <div class="text-danger small">{{ $message }}</div>
+            @enderror
         </div>
+        
 
         <div class="col-md-7">
             <label for="titleInput" class="form-label">Status</label>
@@ -33,7 +40,7 @@
 
     <div style="text-align: left;">
           <button type="submit" class="btn btn-primary" style="color: white">Save user</button>
-          <a href="{{ route('user.list') }}" class="btn btn-secondary" style="color: white">Back</a>
+          <a href="{{ route('user.list') }}" class="btn btn-secondary" style="color: white">Cancel</a>
       </div>
 
         

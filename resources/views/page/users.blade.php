@@ -35,6 +35,7 @@
       <tr>
         <th scope="col">Name</th>
         <th scope="col">Email</th>
+        <th scope="col">Status</th>
         <th scope="col">Blogs</th>
       </tr>
     </thead>
@@ -44,7 +45,8 @@
       <tr>
         <td scope="row">{{$user->fullname}}</td>
         <td>{{$user->email}}</td>
-        <td>{{ $user->blog_count}}</td>
+        <td class="text-left"><span class="badge rounded-pill bg-primary">{{$user->status_name}}</span></td>
+        <td class="text-left"><span class="badge badge-blog">{{ $user->blog_count}}</span></td>
       </tr>
       @empty
             <tr>
