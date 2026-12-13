@@ -35,14 +35,24 @@
   <hr>
 
   <div class="row g-2">
-      <div class="col-md-5">
-          <input type="text" class="form-control" placeholder="Name" name="fullname" aria-label="First name">
+      <div class="col-md-7">
+          <input type="text" class="form-control" placeholder="Search name or email" name="fullname" aria-label="First name">
       </div>
-      <div class="col-md-5">
-          <input type="text" class="form-control" placeholder="Email" name="email" aria-label="Last name">
+      <div class="col-md-3">
+          <select class="form-select" aria-label="Default select example" name="status">
+            <option selected disabled>Select status</option>
+            @foreach($statuses as $status)
+                <option value="{{$status->id}}">{{$status->display_name}}</option>
+            @endforeach
+        </select>
       </div>
-      <div class="col-md-2" style="text-align: center;">
-          <button type="submit" class="btn btn-primary" style="color: white">Save user</button>
+      
+      <div class="col-md-1" style="text-align: center;">
+          <button type="submit" class="btn btn-primary" style="color: white">Filter</button>
+      </div>
+
+      <div class="col-md-1" style="text-align: center;">
+        <button type="" class="btn bg:white" style="color: Orange">Reset</button>
       </div>
   </div>
 </form>
@@ -73,8 +83,15 @@
         <td class="text-left"><span class="badge rounded-pill badge-blog">{{ $user->blog_count}} post/s</span></td>
         <td>
           <div class="d-flex align-items-center gap-3">
-          <a href="{{route('user.edit', $user->id)}}" class="nav-link" style="color: blue">Edit</a>
-          <a href="" class="nav-link" style="color: red">Delete</a>
+            <a href="{{route('user.edit', $user->id)}}" class="nav-link" style="color: blue">Edit</a>
+            <form action="{{ route('user.delete', $user->id) }}" method="POST"
+              onsubmit="return confirm('Are you sure you want to delete this user?')">
+                @csrf
+                @method('DELETE')
+              <button type="submit" class="nav-link border-0 bg-transparent p-0" style="color: red">
+                  Delete
+              </button>
+            </form>
           </div>
         </td>
         

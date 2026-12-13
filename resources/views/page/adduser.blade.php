@@ -31,6 +31,7 @@
         <div class="col-md-7">
             <label for="titleInput" class="form-label">Status</label>
         <select class="form-select" aria-label="Default select example" name="status">
+            <option selected disabled>Select status</option>
             @foreach($statuses as $status)
                 <option value="{{$status->id}}">{{$status->display_name}}</option>
             @endforeach

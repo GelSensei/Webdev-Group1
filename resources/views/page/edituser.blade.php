@@ -1,8 +1,10 @@
 @extends('common.main')
 @section('content')
 
-<form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation">
+<form action="{{ route('user.edit', $user->id) }}" method="POST" class="row g-3 needs-validation">
     @csrf
+    @method('PUT')
+
     <div>
       <h1><strong>Edit user</strong></h1>
     </div>
@@ -32,7 +34,10 @@
             <label for="titleInput" class="form-label">Status</label>
         <select class="form-select" aria-label="Default select example" name="status">
             @foreach($statuses as $status)
-                <option value="{{$status->id}}">{{$status->display_name}}</option>
+                <option value="{{ $status->id }}"
+                {{ $user->status == $status->id ? 'selected' : '' }}>
+                {{ $status->display_name }}
+            </option>
             @endforeach
         </select>
         </div>
