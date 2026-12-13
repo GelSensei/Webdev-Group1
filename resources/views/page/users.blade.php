@@ -71,6 +71,13 @@
           @endif
         </td>
         <td class="text-left"><span class="badge rounded-pill badge-blog">{{ $user->blog_count}} post/s</span></td>
+        <td>
+          <div class="d-flex align-items-center gap-3">
+          <a href="{{route('user.edit', $user->id)}}" class="nav-link" style="color: blue">Edit</a>
+          <a href="" class="nav-link" style="color: red">Delete</a>
+          </div>
+        </td>
+        
       </tr>
       @empty
             <tr>

@@ -42,4 +42,20 @@ class UserController extends Controller
         ->where('name', '!=', 'deleted')->get();
         return view('page.adduser', compact('statuses'));
     }
+
+    function showEditUserPage($id) {
+        $statuses = DB::table('statuses')
+        ->where('name', '!=', 'deleted')->get();
+
+        $user = DB::table('users')->where('id', $id)->first();
+        return view('page.edituser', compact('statuses', 'user'));
+    }
+
+    function editUser($id) {
+
+    }
+
+    function deleteUser($id) {
+
+    }
 }

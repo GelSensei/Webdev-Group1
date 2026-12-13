@@ -10,8 +10,11 @@ Route::get('/', function () {
 
 Route::get('/users', [UserController::class, 'getUser'])->name('user.list');
 
-Route::get('/users/add', [UserController::class, 'showUserPage'])->name('user.add');
-Route::post('/users/add', [UserController::class, 'addUser'])->name('user.add');
+Route::get('/users/create', [UserController::class, 'showUserPage'])->name('user.add');
+Route::post('/users/create', [UserController::class, 'addUser'])->name('user.add');
+
+Route::get('/users/{id}/edit', [UserController::class, 'showEditUserPage'])->name('user.edit');
+Route::put('/users/{id}/edit', [UserController::class, 'editUser'])->name('user.edit');
 
 Route::get('/blogs', [BlogController::class, 'getBlog'])->name('blog.list');
 
