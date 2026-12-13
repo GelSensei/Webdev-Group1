@@ -1,5 +1,23 @@
 @extends('common.main')
 @section('content')
+<style>
+  .badge-blog {
+    background-color: #c4e1ff;
+    color: #1f6cbf;
+  }
+
+  .badge-active {
+    background-color: #c2f3cc;
+    color: #46ad79;
+  }
+
+  .badge-inactive {
+    background-color: #a5a5a5;
+    color: white;
+  }
+</style>
+
+
 <form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation">
     @csrf
 
@@ -45,8 +63,14 @@
       <tr>
         <td scope="row">{{$user->fullname}}</td>
         <td>{{$user->email}}</td>
-        <td class="text-left"><span class="badge rounded-pill bg-primary">{{$user->status_name}}</span></td>
-        <td class="text-left"><span class="badge badge-blog">{{ $user->blog_count}}</span></td>
+        <td class="text-left">
+          @if($user->status_name == 'Active')
+            <span class="badge rounded-pill badge-active">{{$user->status_name}}</span>
+          @else
+            <span class="badge rounded-pill badge-inactive">{{$user->status_name}}</span>
+          @endif
+        </td>
+        <td class="text-left"><span class="badge rounded-pill badge-blog">{{ $user->blog_count}} post/s</span></td>
       </tr>
       @empty
             <tr>
