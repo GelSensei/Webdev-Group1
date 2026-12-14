@@ -82,6 +82,28 @@ class UserController extends Controller
     }
 
     function searchUser(Request $request) {
+        $users = DB::table('users')
+        ->leftJoin('blogs', 'users.id', '=', 'blogs.author_id')
+        ->leftJoin('statuses', 'users.status', '=', 'statuses.id')
+        ->where('users.status', '!=', 4)
+        ->when($request->searchuser, function ($query, $search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('users.fullname', 'LIKE', "%{$search}%")
+                  ->orWhere('users.email', 'LIKE', "%{$search}%");
+            });
+        })
+        ->when($request->filterstatus, function ($query, $status) {
+            $query->where('users.status', $status);
+        })
+        ->select('users.*',
+            'statuses.display_name as status_name', 
+            DB::raw('COUNT(blogs.id) as blog_count'))
+        ->groupBy('users.id', 'statuses.display_name')
+        ->get();
 
+        $statuses = DB::table('statuses')
+        ->where('name', '!=', 'deleted')->get();
+
+        return view('page.users', compact('users', 'statuses'));
     }
 }

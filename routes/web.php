@@ -15,7 +15,8 @@ Route::post('/users/create', [UserController::class, 'addUser'])->name('user.add
 
 Route::get('/users/{id}/edit', [UserController::class, 'showEditUserPage'])->name('user.edit');
 Route::put('/users/{id}/edit', [UserController::class, 'editUser'])->name('user.edit');
-Route::delete('/users/{id}/delete', [UserController::class, 'deleteUser'])->name('user.delete');
+Route::delete('/users/{status}/delete', [UserController::class, 'deleteUser'])->name('user.delete');
+Route::get('users/filter', [UserController::class, 'searchUser'])->name('user.filter');
 
 Route::get('/blogs', [BlogController::class, 'getBlog'])->name('blog.list');
 

@@ -18,7 +18,7 @@
 </style>
 
 
-<form action="{{ route('user.add') }}" method="POST" class="row g-3 needs-validation">
+<form action="{{ route('user.filter') }}" method="GET" class="row g-3">
     @csrf
 
   <div class="d-flex justify-content-between align-items-center">
@@ -36,10 +36,11 @@
 
   <div class="row g-2">
       <div class="col-md-7">
-          <input type="text" class="form-control" placeholder="Search name or email" name="fullname" aria-label="First name">
+          <input type="text" class="form-control" placeholder="Search name or email" name="searchuser" aria-label="First name">
       </div>
+
       <div class="col-md-3">
-          <select class="form-select" aria-label="Default select example" name="status">
+          <select class="form-select" aria-label="Default select example" name="filterstatus">
             <option selected disabled>Select status</option>
             @foreach($statuses as $status)
                 <option value="{{$status->id}}">{{$status->display_name}}</option>
@@ -51,8 +52,8 @@
           <button type="submit" class="btn btn-primary" style="color: white">Filter</button>
       </div>
 
-      <div class="col-md-1" style="text-align: center;">
-        <button type="" class="btn bg:white" style="color: Orange">Reset</button>
+      <div class="col-md-1" style="text-align: left;">
+        <a href="{{route('user.list')}}" class="btn bg:white" style="color: Orange">Reset</a>
       </div>
   </div>
 </form>
