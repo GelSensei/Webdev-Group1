@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class TagModel extends Model
 {
 
-    /** @use HasFactory<\Database\Factories\TagModelFactory> */
-    use HasFactory;
-
     protected $table = 'blog_tags';
 
     // belongsToMany( [MODEL], [PIVOT_TABLE], [FOREIGN_PIVOT], [RELATED_PIVOT] );

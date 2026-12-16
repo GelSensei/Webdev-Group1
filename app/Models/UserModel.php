@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 class UserModel extends Model
 {
 
-    /** @use HasFactory<\Database\Factories\UserModelFactory> */
-    use HasFactory;
     use SoftDeletes;
 
     // Set table name to be used. As by default it will use the model

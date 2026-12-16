@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class CategoryModel extends Model
 {
 
-    /** @use HasFactory<\Database\Factories\CategoryModelFactory> */
-    use HasFactory;
-
     protected $table = 'blog_categories';
 
     // belongsToMany( [MODEL], [PIVOT_TABLE], [FOREIGN_PIVOT], [RELATED_PIVOT] );

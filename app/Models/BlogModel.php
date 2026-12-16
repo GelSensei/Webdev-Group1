@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 class BlogModel extends Model
 {
 
-    /** @use HasFactory<\Database\Factories\BlogModelFactory> */
-    use HasFactory;
     use SoftDeletes;
 
     protected $table = 'blogs';

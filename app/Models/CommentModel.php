@@ -9,8 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 class CommentModel extends Model
 {
 
-    /** @use HasFactory<\Database\Factories\CommentModelFactory> */
-    use HasFactory;
     use SoftDeletes;
 
     protected $table = 'blog_comments';
