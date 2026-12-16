@@ -15,7 +15,11 @@
           <a class="nav-link" href="{{route('blog.list')}}">Blogs</a>
         </li>
         <li class="nav-item">
+<<<<<<< HEAD
           <a class="nav-link" href="{{route('blog.add')}}">New blog</a>
+=======
+          <a class="nav-link" href="{{route('blog.createPage')}}">New blog</a>
+>>>>>>> origin/Fedelis
         </li>
       </ul>
     </div>
