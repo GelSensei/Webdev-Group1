@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 class CommentController extends Controller
 {
 
-    public function createComment(Request $request, int $blog_id) {
+    function createComment(Request $request, int $blog_id) {
 
         $validated = $request -> validate([
             'commenter' => ['required'],
@@ -18,28 +18,28 @@ class CommentController extends Controller
 
         $comment = CommentModel::create([
             'blog_id' => $blog_id,
-            'blog_user_id' => $validated['commenter'],
+            'user_id' => $validated['commenter'],
             'comment' => $validated['comment']
         ]);
 
-        return redirect()->route('blog.read', $blog_id)->with('comment_posted'. 'Your comment has been posted.');
+        return redirect()->route('blog.read', $blog_id)->with('success', 'Your comment has been posted.');
 
     }
 
-    public function deleteComment(int $blog_id, int $comment_id) {
+    function deleteComment(int $blog_id, int $comment_id) {
     
-        $blog = BlogModel::find($blog_id);
-        $comment = CommentModel::find($comment_id);
+        $blog = BlogModel::findOrFail($blog_id);
+        $comment = CommentModel::findOrFail($comment_id);
 
         if (!$blog) {
-            return redirect()->route('blog.read', $blog_id)->with('no_blogs', 'The blog you\'re trying to access does not exist!');
+            return redirect()->route('blog.read', $blog_id)->with('failed', 'The blog you\'re trying to access does not exist!');
         }
         if (!$comment) {
-            return redirect()->route('blog.read', $blog_id)->with('no_comments', 'The comment you\'re trying to access does not exist!');
+            return redirect()->route('blog.read', $blog_id)->with('failed', 'The comment you\'re trying to access does not exist!');
         }
 
         $comment->delete();
-        return redirect()->route('blog.read', $blog_id)->with('comment_deleted', 'Your comment has been deleted.');
+        return redirect()->route('blog.read', $blog_id)->with('success', 'Your comment has been deleted.');
         
     }
 

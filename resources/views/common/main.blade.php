@@ -13,7 +13,6 @@
         }
         trix-editor {
             min-height: 16rem;
-            max-height: 32rem;
             border: 1px solid gainsboro;
         }
         .box {

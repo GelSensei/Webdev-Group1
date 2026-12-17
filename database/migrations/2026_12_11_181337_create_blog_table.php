@@ -24,21 +24,28 @@ return new class extends Migration
         // To create a constraint, use...
         // 'DB::statement( [QUERY] );'
 
-        Schema::create('blog_users', function (Blueprint $table) {
+        Schema::create('statuses', function(Blueprint $table) {
             $table->increments('id');
-            $table->string('fullname', length: 255);
-            $table->string('email', length: 255)->unique();
-            $table->enum('status', ['Active', 'Inactive'])->nullable();
-            $table->softDeletes();
+            $table->string('name', length: 127);
+            $table->string('display_name', length: 127);
         });
 
-        Schema::create('blog_categories', function (Blueprint $table) {
+        Schema::create('users', function (Blueprint $table) {
+            $table->increments('id');
+            $table->unsignedInteger('status_id')->nullable();
+            $table->string('full_name', length: 255);
+            $table->string('email', length: 255)->unique();
+            $table->softDeletes();
+            $table->foreign('status_id', 'fk_status_id_FROM_users')->references('id')->on('statuses')->nullOnDelete();
+        });
+
+        Schema::create('categories', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name', length: 127);
             $table->string('display_name', length: 255);
         });
 
-        Schema::create('blog_tags', function (Blueprint $table) {
+        Schema::create('tags', function (Blueprint $table) {
             $table->increments('id');
             $table->string('name', length: 127);
             $table->string('display_name', length: 255);
@@ -46,36 +53,36 @@ return new class extends Migration
 
         Schema::create('blogs', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('blog_user_id')->nullable();
-            $table->unsignedInteger('blog_category_id')->nullable();
+            $table->unsignedInteger('user_id')->nullable();
+            $table->unsignedInteger('category_id')->nullable();
             $table->string('title', length: 255);
             $table->string('description', length: 255);
             $table->text('content');
             $table->date('published_at');
             $table->date('modified_at');
             $table->softDeletes();
-            $table->foreign('blog_user_id', 'fk_blog_user_id_FROM_blogs')->references('id')->on('blog_users')->nullOnDelete();
-            $table->foreign('blog_category_id', 'fk_blog_category_id_FROM_blogs')->references('id')->on('blog_categories')->nullOnDelete();
+            $table->foreign('user_id', 'fk_user_id_FROM_blogs')->references('id')->on('users')->nullOnDelete();
+            $table->foreign('category_id', 'fk_category_id_FROM_blogs')->references('id')->on('categories')->nullOnDelete();
         });
 
-        Schema::create('blog_comments', function (Blueprint $table) {
+        Schema::create('comments', function (Blueprint $table) {
             $table->increments('id');
             $table->unsignedInteger('blog_id');
-            $table->unsignedInteger('blog_user_id')->nullable();
+            $table->unsignedInteger('user_id')->nullable();
             $table->text('comment');
             $table->dateTime('posted_at');
             $table->softDeletes();
-            $table->foreign('blog_id', 'fk_blog_id_FROM_blog_comments')->references('id')->on('blogs')->cascadeOnDelete();
-            $table->foreign('blog_user_id', 'fk_blog_user_id_FROM_blog_comments')->references('id')->on('blog_users')->nullOnDelete();
+            $table->foreign('blog_id', 'fk_blog_id_FROM_comments')->references('id')->on('blogs')->cascadeOnDelete();
+            $table->foreign('user_id', 'fk_user_id_FROM_comments')->references('id')->on('users')->nullOnDelete();
         });
 
         Schema::create('blog_tag_table', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('blog_tags_id');
-            $table->unsignedInteger('blogs_id');
-            $table->unique(['blog_tags_id', 'blogs_id']);
-            $table->foreign('blog_tags_id', 'fk_blog_tags_id_FROM_blog_tag_table')->references('id')->on('blog_tags')->cascadeOnDelete();
-            $table->foreign('blogs_id', 'fk_blogs_id_FROM_blog_tag_table')->references('id')->on('blogs')->cascadeOnDelete();
+            $table->unsignedInteger('tag_id');
+            $table->unsignedInteger('blog_id');
+            $table->unique(['tag_id', 'blog_id']);
+            $table->foreign('tag_id', 'fk_tag_id_FROM_blog_tag_table')->references('id')->on('tags')->cascadeOnDelete();
+            $table->foreign('blog_id', 'fk_blog_id_FROM_blog_tag_table')->references('id')->on('blogs')->cascadeOnDelete();
         });
 
     }
@@ -86,7 +93,7 @@ return new class extends Migration
     public function down(): void
     {
 
-        Schema::table('blog_users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table) {
             $table->dropSoftDeletes();
         });
 
@@ -94,21 +101,23 @@ return new class extends Migration
             $table->dropSoftDeletes();
         });
 
-        Schema::table('blog_comments', function (Blueprint $table) {
+        Schema::table('comments', function (Blueprint $table) {
             $table->dropSoftDeletes();
         });
 
-        DB::statement('ALTER TABLE blogs DROP CONSTRAINT fk_blog_user_id_FROM_blogs');
-        DB::statement('ALTER TABLE blogs DROP CONSTRAINT fk_blog_category_id_FROM_blogs');
-        DB::statement('ALTER TABLE blog_tag_table DROP CONSTRAINT fk_blog_tags_id_FROM_blog_tag_table');
-        DB::statement('ALTER TABLE blog_tag_table DROP CONSTRAINT fk_blogs_id_FROM_blog_tag_table');
-        DB::statement('ALTER TABLE blog_comments DROP CONSTRAINT fk_blog_id_FROM_blog_comments');
-        DB::statement('ALTER TABLE blog_comments DROP CONSTRAINT fk_blog_user_id_FROM_blog_comments');
-        Schema::dropIfExists('blog_users');
-        Schema::dropIfExists('blog_categories');
-        Schema::dropIfExists('blog_tags');
+        DB::statement('ALTER TABLE users DROP CONSTRAINT fk_status_id_FROM_users');
+        DB::statement('ALTER TABLE blogs DROP CONSTRAINT fk_user_id_FROM_blogs');
+        DB::statement('ALTER TABLE blogs DROP CONSTRAINT fk_category_id_FROM_blogs');
+        DB::statement('ALTER TABLE blog_tag_table DROP CONSTRAINT fk_tag_id_FROM_blog_tag_table');
+        DB::statement('ALTER TABLE blog_tag_table DROP CONSTRAINT fk_blog_id_FROM_blog_tag_table');
+        DB::statement('ALTER TABLE comments DROP CONSTRAINT fk_blog_id_FROM_comments');
+        DB::statement('ALTER TABLE comments DROP CONSTRAINT fk_user_id_FROM_comments');
+        Schema::dropIfExists('statuses');
+        Schema::dropIfExists('users');
+        Schema::dropIfExists('categories');
+        Schema::dropIfExists('tags');
         Schema::dropIfExists('blogs');
-        Schema::dropIfExists('blog_comments');
+        Schema::dropIfExists('comments');
         Schema::dropIfExists('blog_tag_table');
 
     }

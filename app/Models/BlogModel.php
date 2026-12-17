@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,8 +15,8 @@ class BlogModel extends Model
     public const UPDATED_AT = 'modified_at';
 
     protected $fillable = [
-        'blog_user_id',
-        'blog_category_id',
+        'user_id',
+        'category_id',
         'title',
         'description',
         'content',
@@ -25,18 +24,18 @@ class BlogModel extends Model
 
     // * to 1
     public function users() {
-        return $this -> belongsTo(UserModel::class, 'blog_user_id', 'id');
+        return $this -> belongsTo(UserModel::class, 'user_id', 'id');
     }
 
     // * to 1
     public function categories() {
-        return $this -> belongsTo(CategoryModel::class, 'blog_category_id', 'id');
+        return $this -> belongsTo(CategoryModel::class, 'category_id', 'id');
     }
 
     // belongsToMany( [MODEL], [PIVOT_TABLE], [FOREIGN_PIVOT], [RELATED_PIVOT] );
     // * to *
     public function tags() {
-        return $this -> belongsToMany(TagModel::class, 'blog_tag_table', 'blogs_id', 'blog_tags_id')->as('tags');
+        return $this -> belongsToMany(TagModel::class, 'blog_tag_table', 'blog_id', 'tag_id')->as('tags');
     }
 
     // 1 to *

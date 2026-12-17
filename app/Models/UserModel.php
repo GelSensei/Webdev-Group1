@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Model;
 
@@ -13,11 +12,18 @@ class UserModel extends Model
 
     // Set table name to be used. As by default it will use the model
     // name as the table name. Example: 'UserModel' -> 'user_model'.
-    protected $table = 'blog_users';
+    protected $table = 'users';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'full_name',
+        'email',
+        'status_id'
+    ];
 
     // 1 to *
     public function blogs() {
-        return $this -> hasMany(BlogModel::class);
+        return $this -> hasMany(BlogModel::class, 'user_id', 'id');
     }
 
     /**
@@ -38,13 +44,13 @@ class UserModel extends Model
      */
 
     // 1 to *
-    public function blogs_countBlogs() {
-        return $this -> hasMany(BlogModel::class, 'blog_user_id');
+    public function comments() {
+        return $this -> hasMany(CommentModel::class, 'user_id', 'id');
     }
 
-    // 1 to *
-    public function comments() {
-        return $this -> hasMany(CommentModel::class, 'blog_user_id', 'id');
+    // * to 1
+    public function statuses() {
+        return $this -> belongsTo(StatusModel::class, 'status_id', 'id');
     }
 
 }
