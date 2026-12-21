@@ -54,16 +54,18 @@
 		<div class="col-md-4 mb-3">
 			<div class="card w-100" style="height: 14rem;">
 				<div class="card-body">
-					<span class="badge rounded-pill mb-2" style="background-color: thistle; color: blueviolet;">{{ $blog -> categories -> display_name ?? 'Miscellaneous'}}</span>
+					@if ($blog -> categories)
+						<span class="badge rounded-pill mb-2" style="background-color: thistle; color: blueviolet;">{{ $blog -> categories -> display_name }}</span>
+					@endif
 					<a href="{{ route('blog.read', ['id' => $blog -> id]) }}" style="text-decoration: none; color: #1c1c1c;">
 						<h4 class="card-title">{{ $blog -> title }}</h4>
-						<p class="card-text px-2">{{ str($blog -> description) -> limit(180) }}</p>
 					</a>
+					<p class="card-text px-2">{{ str($blog -> description) -> limit(90) }}</p>
 				</div>
 				<div class="card-footer text-body-secondary">
 					<p class="card-subtitle text-body-secondary">
 						<div class="float-start">
-							<span class="pe-2">{{ str($blog -> users -> full_name) -> limit(20) }}</span>
+							<span class="pe-2">{{ str($blog -> users?->full_name ?? 'Deleted User') -> limit(20) }}</span>
 							<i class="bi bi-dash-lg pe-2"></i>
 							{{ $blog -> published_at -> format('M d') }}
 						</div>

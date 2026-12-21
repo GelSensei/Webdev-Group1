@@ -24,7 +24,7 @@ class BlogModel extends Model
 
     // * to 1
     public function users() {
-        return $this -> belongsTo(UserModel::class, 'user_id', 'id');
+        return $this -> belongsTo(UserModel::class, 'user_id', 'id')->withTrashed();
     }
 
     // * to 1
