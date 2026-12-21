@@ -13,12 +13,36 @@ use Mews\Purifier\Facades\Purifier;
 class BlogController extends Controller
 {
 
-    function index() {
+    function index(Request $request) {
+
+        $search = $request->query('q');
+        $userID = $request->query('user_id');
+        $categoryID = $request->query('category_id');
+        $tagID = $request->query('tag_id');
 
         // Model::with()->get() = Eager Load
-        $blogs = BlogModel::orderBy('published_at')->simplePaginate(9)->withQueryString();
+        $blogs = BlogModel::with(['users', 'categories'])
+            ->when($search, function ($query, $search) {
+                $query  -> where('title', 'like', "%{$search}%");
+            })
+            ->when($userID, function ($query, $userID) {
+                $query  -> where('user_id', $userID);
+            })
+            ->when($categoryID, function ($query, $categoryID) {
+                $query  -> where('category_id', $categoryID);
+            })
+            ->when($tagID, function ($query, $tagID) {
+                $query  -> whereHas('tags', function ($tags) use ($tagID) {
+                    $tags -> where('tags.id', $tagID);
+                });
+            })
+            ->latest('published_at')
+            ->latest('id')
+            ->paginate(9)
+            ->withQueryString();
+
         $users = UserModel::has('blogs')->orderBy('full_name')->get(['id', 'full_name']);
-        $categories = CategoryModel::get(['id', 'display_name']);
+        $categories = CategoryModel::orderBy('display_name')->get(['id', 'display_name']);
 
         return view('page.blog.index', compact('blogs', 'users', 'categories'));
 
@@ -116,29 +140,7 @@ class BlogController extends Controller
 
     function filter(Request $request) {
 
-        $users = UserModel::get(['id', 'full_name']);
-        $categories = CategoryModel::get(['id', 'display_name']);
-
-        $search = $request->query('q');
-        $userID = $request->query('user_id');
-        $categoryID = $request->query('category_id');
-
-        $blogs = BlogModel::query()
-            ->when($search, function ($query, $search) {
-                $query  -> where('title', 'like', "%{$search}%")
-                        -> orWhere('description', 'like', "%{$search}%");
-            })
-            ->when($userID, function ($query, $userID) {
-                $query  -> where('user_id', $userID);
-            })
-            ->when($categoryID, function ($query, $categoryID) {
-                $query  -> where('category_id', $categoryID);
-            })
-            ->orderBy('published_at')
-            ->simplePaginate(9)
-            ->withQueryString();
-        
-        return view('page.blog.index', compact('users', 'categories', 'search', 'userID', 'categoryID', 'blogs'));
+        return $this->index($request);
 
     }
 

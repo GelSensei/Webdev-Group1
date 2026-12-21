@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BlogModel;
 use App\Models\UserModel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class TrashController extends Controller
 {
@@ -30,7 +31,11 @@ class TrashController extends Controller
     function trash_user_delete(int $user_id) {
 
         $user = UserModel::onlyTrashed()->findOrFail($user_id);
-        $user -> forceDelete();
+        DB::transaction(function () use ($user) {
+            $user -> comments() -> withTrashed() -> forceDelete();
+            $user -> blogs() -> withTrashed() -> forceDelete();
+            $user -> forceDelete();
+        });
 
         return redirect()->route('trash.get')->with('success', 'User successfully deleted.');
 
